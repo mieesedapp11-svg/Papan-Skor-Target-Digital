@@ -1,0 +1,87 @@
+Program PapanSkorDigital
+kamus
+    nama, jawaban, sampah : string
+    jumlahTembakan, terbaca : integer
+    skor, totalSkor, rataRata : real
+    valid : boolean
+    kategori : character
+
+algoritma
+    output("PAPAN SKOR DIGITAL")
+
+    valid <- false
+    while not valid do
+        output("Masukkan nama peserta (tanpa spasi): ")
+        input(nama)
+        nama <- trim(nama)
+
+        if nama == "" then
+            output("Nama tidak valid! Nama tidak boleh kosong.")
+        else if contains(nama, " ") or contains(nama, tab) then
+            output("Nama tidak valid! Nama tidak boleh mengandung spasi.")
+        else
+            valid <- true
+        endif
+    endwhile
+
+    totalSkor <- 0
+    jumlahTembakan <- 0
+    jawaban <- "y"
+
+    while jawaban == "y" or jawaban == "Y" do
+
+        valid <- false
+        while not valid do
+            output("Masukkan skor tembakan (0 - 10): ")
+            input(skor, terbaca)
+            if terbaca == 1 and skor >= 0 and skor <= 10 then
+                valid <- true
+            else
+                output("Skor tidak valid! Masukkan angka antara 0 sampai 10.")
+                if terbaca != 1 then
+                    input(sampah)
+                endif
+            endif
+        endwhile
+
+        totalSkor <- totalSkor + skor
+        jumlahTembakan <- jumlahTembakan + 1
+        output("Skor ", skor, " berhasil dicatat (tembakan ke-", jumlahTembakan, ").")
+
+        valid <- false
+        while not valid do
+            output("Tambah tembakan lagi? (y/t): ")
+            input(jawaban)
+            if jawaban == "y" or jawaban == "Y" or jawaban == "t" or jawaban == "T" then
+                valid <- true
+            else
+                output("Jawaban tidak valid! Ketik y untuk Ya atau t untuk Tidak.")
+            endif
+        endwhile
+
+    endwhile
+
+    rataRata <- totalSkor / jumlahTembakan
+
+    if rataRata >= 8 then
+        kategori <- 'A'
+    else if rataRata >= 5 then
+        kategori <- 'B'
+    else
+        kategori <- 'C'
+    endif
+
+    output("HASIL AKHIR")
+    output("Nama peserta   : ", nama)
+    output("Jumlah tembakan: ", jumlahTembakan)
+    output("Total skor     : ", totalSkor)
+    output("Rata-rata skor : ", rataRata)
+
+    if kategori == 'A' then
+        output("Kategori       : A (Sangat Baik)")
+    else if kategori == 'B' then
+        output("Kategori       : B (Baik)")
+    else
+        output("Kategori       : C (Perlu Peningkatan)")
+    endif
+endprogram
