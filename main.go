@@ -1,7 +1,7 @@
 package main
 import "fmt"
 func main() {
-    var nama, jawaban string
+    var nama, jawaban,keterangan string
     var jumlahTembakan int
     var skor, totalSkor, rataRata float64
     var valid bool
@@ -47,14 +47,17 @@ func main() {
         }
     }
 
-    rataRata = totalSkor / float64(jumlahTembakan)
+        rataRata = totalSkor / float64(jumlahTembakan)
 
     if rataRata >= 8 {
         kategori = 'A'
+        keterangan = "Sangat Baik"
     } else if rataRata >= 5 {
         kategori = 'B'
+        keterangan = "Baik"
     } else {
         kategori = 'C'
+        keterangan = "Perlu Peningkatan"
     }
 
     fmt.Println()
@@ -63,13 +66,5 @@ func main() {
     fmt.Println("Jumlah tembakan:", jumlahTembakan)
     fmt.Println("Total skor     :", totalSkor)
     fmt.Println("Rata-rata skor :", rataRata)
-    fmt.Println("Kategori       :", kategori)
-    if kategori == 'A' {
-        fmt.Println(" (Sangat Baik)")
-    } else if kategori == 'B' {
-        fmt.Println(" (Baik)")
-    } else {
-        fmt.Println(" (Perlu Peningkatan)")
-    }
+    fmt.Println("Kategori       :", string(kategori), "("+keterangan+")")
 }
-
